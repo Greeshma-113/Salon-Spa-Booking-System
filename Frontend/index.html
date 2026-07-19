@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="LuxeSalon & Spa — Book premium salon and spa services online. Expert stylists, luxury treatments, seamless booking."/>
+  <title>LuxeSalon & Spa — Premium Booking System</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────── -->
+<nav class="navbar" id="main-navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-brand">
+      <span class="brand-icon">✦</span>
+      <span class="brand-name">LuxeSalon</span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="services.html">Services</a>
+      <a href="stylists.html">Stylists</a>
+      <a href="booking.html">Book Now</a>
+    </div>
+    <div class="nav-actions" id="nav-actions">
+      <a href="login.html" class="btn btn-ghost btn-sm" id="nav-login-btn">Login</a>
+      <a href="register.html" class="btn btn-gold btn-sm" id="nav-register-btn">Register</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── Hero Section ───────────────────────────────────────────── -->
+<section class="hero-section" id="home">
+  <div class="hero-bg-orb orb-1"></div>
+  <div class="hero-bg-orb orb-2"></div>
+  <div class="hero-bg-orb orb-3"></div>
+
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;">
+      <div class="hero-content animate-fade-up">
+        <div class="hero-eyebrow">
+          <span class="glow-dot"></span>
+          Premium Salon & Spa Experience
+        </div>
+        <h1 class="hero-title">
+          Your Beauty,
+          <span class="highlight">Our Passion</span>
+        </h1>
+        <p class="hero-desc">
+          Experience luxury salon and spa treatments crafted for you. Book appointments with expert stylists, explore premium services, and transform yourself.
+        </p>
+        <div class="hero-actions">
+          <a href="booking.html" class="btn btn-gold btn-lg" id="hero-book-btn">
+            ✦ Book Appointment
+          </a>
+          <a href="services.html" class="btn btn-outline btn-lg" id="hero-services-btn">
+            Explore Services
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">500+</div>
+            <div class="hero-stat-label">Happy Clients</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">20+</div>
+            <div class="hero-stat-label">Expert Stylists</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">50+</div>
+            <div class="hero-stat-label">Premium Services</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual Card -->
+      <div class="animate-fade-up animate-delay-2" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card card-glass" style="padding:24px;">
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;">
+            <div style="width:48px;height:48px;border-radius:50%;background:var(--grad-gold);display:flex;align-items:center;justify-content:center;font-size:1.4rem;">✦</div>
+            <div>
+              <div style="font-family:var(--font-display);font-weight:700;">Next Appointment</div>
+              <div style="color:var(--clr-text-muted);font-size:0.85rem;">Your upcoming session</div>
+            </div>
+          </div>
+          <div style="background:rgba(212,175,55,0.05);border:1px solid var(--clr-border);border-radius:12px;padding:16px;">
+            <div style="font-size:0.8rem;color:var(--clr-text-muted);">SERVICE</div>
+            <div style="font-family:var(--font-display);font-size:1.1rem;margin:4px 0;">Hair Spa Treatment</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+              <span style="font-size:0.85rem;color:var(--clr-text-muted);">Aug 20 · 11:30 AM</span>
+              <span class="badge badge-booked">Booked</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="card card-glass stat-card" style="padding:20px;">
+            <div class="stat-number" style="font-size:1.8rem;">4.9</div>
+            <div class="stat-label" style="font-size:0.75rem;">Rating</div>
+            <div class="stars" style="justify-content:center;margin-top:8px;">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="card card-glass stat-card" style="padding:20px;">
+            <div class="stat-number" style="font-size:1.8rem;">8</div>
+            <div class="stat-label" style="font-size:0.75rem;">Services</div>
+            <div style="color:var(--clr-gold);margin-top:8px;font-size:1.5rem;">💅</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Featured Services ───────────────────────────────────────── -->
+<section class="section" id="services-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Featured <span class="gradient-text">Services</span></h2>
+      <p class="section-desc">From luxurious spa treatments to expert hair styling — we offer everything you need to look and feel amazing.</p>
+      <div class="gold-divider"></div>
+    </div>
+    <div class="grid-4" id="featured-services-grid">
+      <!-- Loaded dynamically by script.js -->
+      <div class="service-card" style="animation:fadeInUp 0.6s ease;">
+        <div class="service-card-img-placeholder">✂️</div>
+        <div class="service-card-body">
+          <div class="service-card-category">Loading...</div>
+          <div class="service-card-name" style="height:16px;background:rgba(255,255,255,0.05);border-radius:4px;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-32">
+      <a href="services.html" class="btn btn-outline btn-lg" id="view-all-services-btn">View All Services →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Why Choose Us ──────────────────────────────────────────── -->
+<section class="section" style="background:var(--clr-bg-2);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Why LuxeSalon</div>
+      <h2 class="section-title">The <span class="gradient-text">Luxury</span> Difference</h2>
+    </div>
+    <div class="grid-4">
+      <div class="card text-center animate-fade-up">
+        <div style="font-size:2.5rem;margin-bottom:16px;">👑</div>
+        <h3 style="font-family:var(--font-display);margin-bottom:10px;">Expert Stylists</h3>
+        <p style="color:var(--clr-text-muted);font-size:0.9rem;">Certified professionals with years of experience in premium salon techniques.</p>
+      </div>
+      <div class="card text-center animate-fade-up animate-delay-1">
+        <div style="font-size:2.5rem;margin-bottom:16px;">💎</div>
+        <h3 style="font-family:var(--font-display);margin-bottom:10px;">Premium Products</h3>
+        <p style="color:var(--clr-text-muted);font-size:0.9rem;">We use only the finest luxury brands for all our treatments and services.</p>
+      </div>
+      <div class="card text-center animate-fade-up animate-delay-2">
+        <div style="font-size:2.5rem;margin-bottom:16px;">📱</div>
+        <h3 style="font-family:var(--font-display);margin-bottom:10px;">Easy Booking</h3>
+        <p style="color:var(--clr-text-muted);font-size:0.9rem;">Book appointments online in seconds. Choose your service, stylist, and time.</p>
+      </div>
+      <div class="card text-center animate-fade-up animate-delay-3">
+        <div style="font-size:2.5rem;margin-bottom:16px;">🌿</div>
+        <h3 style="font-family:var(--font-display);margin-bottom:10px;">Relaxing Ambience</h3>
+        <p style="color:var(--clr-text-muted);font-size:0.9rem;">Step into a world of serenity and luxury crafted for your total relaxation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Popular Stylists ────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Meet the Team</div>
+      <h2 class="section-title">Popular <span class="gradient-text">Stylists</span></h2>
+      <p class="section-desc">Our talented team of beauty experts are ready to make you look and feel extraordinary.</p>
+      <div class="gold-divider"></div>
+    </div>
+    <div class="grid-4" id="featured-stylists-grid">
+      <!-- Loaded dynamically -->
+    </div>
+    <div class="text-center mt-32">
+      <a href="stylists.html" class="btn btn-outline btn-lg" id="view-all-stylists-btn">Meet All Stylists →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA Banner ─────────────────────────────────────────────── -->
+<section class="section" style="background:var(--clr-bg-2);">
+  <div class="container">
+    <div class="card" style="background:linear-gradient(135deg,rgba(212,175,55,0.1),rgba(160,131,42,0.05));border:1px solid var(--clr-border-2);text-align:center;padding:64px 40px;">
+      <div style="font-size:3rem;margin-bottom:16px;">✦</div>
+      <h2 style="font-family:var(--font-display);font-size:2.4rem;margin-bottom:16px;">Ready to Transform?</h2>
+      <p style="color:var(--clr-text-muted);margin-bottom:32px;font-size:1.05rem;max-width:480px;margin-left:auto;margin-right:auto;">Book your appointment today and experience the luxury treatment you deserve.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="booking.html" class="btn btn-gold btn-lg" id="cta-book-btn">Book Now</a>
+        <a href="register.html" class="btn btn-outline btn-lg" id="cta-register-btn">Create Account</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand-name gradient-text">✦ LuxeSalon</div>
+        <p>Premium salon & spa booking system. Where beauty meets luxury and convenience meets care.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html">Hair Cut & Styling</a></li>
+          <li><a href="services.html">Spa Treatments</a></li>
+          <li><a href="services.html">Facials</a></li>
+          <li><a href="services.html">Manicure & Pedicure</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="booking.html">Book Appointment</a></li>
+          <li><a href="stylists.html">Our Stylists</a></li>
+          <li><a href="register.html">Register</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Admin</h4>
+        <ul>
+          <li><a href="admin_dashboard.html">Admin Dashboard</a></li>
+          <li><a href="customer_dashboard.html">Customer Dashboard</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 LuxeSalon & Spa Booking System. All rights reserved.</p>
+      <p style="color:var(--clr-gold);">✦ Where Beauty Meets Luxury</p>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+
+<script src="script.js"></script>
+<script>
+  // Initialize home page dynamic content
+  document.addEventListener('DOMContentLoaded', initHomePage);
+</script>
+</body>
+</html>

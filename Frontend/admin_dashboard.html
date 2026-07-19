@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Admin Dashboard — Manage customers, services, stylists, appointments, and payments at LuxeSalon."/>
+  <title>Admin Dashboard — LuxeSalon & Spa</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav class="navbar" id="main-navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-brand"><span class="brand-icon">✦</span><span class="brand-name">LuxeSalon</span> <span style="font-size:0.7rem;color:var(--clr-gold);margin-left:6px;padding:2px 8px;border:1px solid var(--clr-gold);border-radius:10px;">ADMIN</span></a>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="stylists.html">Stylists</a>
+    </div>
+    <div class="nav-actions" id="nav-actions">
+      <button class="btn btn-danger btn-sm" id="admin-logout-btn">Logout Admin</button>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="dashboard-layout">
+  <!-- ── Sidebar ─────────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div style="width:44px;height:44px;border-radius:50%;background:var(--grad-gold);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;color:#000;margin-bottom:12px;">A</div>
+      <div class="sidebar-title">Admin Panel</div>
+      <div style="font-size:0.75rem;color:var(--clr-gold);margin-top:4px;">Full Access</div>
+    </div>
+    <nav>
+      <div class="sidebar-nav-item active" data-panel="panel-admin-overview">
+        <span class="nav-icon">📊</span> Overview
+      </div>
+      <div class="sidebar-nav-item" data-panel="panel-customers">
+        <span class="nav-icon">👥</span> Customers
+      </div>
+      <div class="sidebar-nav-item" data-panel="panel-services">
+        <span class="nav-icon">✂️</span> Services
+      </div>
+      <div class="sidebar-nav-item" data-panel="panel-stylists">
+        <span class="nav-icon">💇</span> Stylists
+      </div>
+      <div class="sidebar-nav-item" data-panel="panel-appointments">
+        <span class="nav-icon">📅</span> Appointments
+      </div>
+      <div class="sidebar-nav-item" data-panel="panel-admin-payments">
+        <span class="nav-icon">💳</span> Payments
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ── Admin Content ──────────────────────────────────────── -->
+  <main class="dashboard-content">
+
+    <!-- ── Overview ────────────────────────────────────────── -->
+    <div class="dash-panel active" id="panel-admin-overview">
+      <div style="margin-bottom:28px;">
+        <h1 style="font-family:var(--font-display);font-size:2rem;">Admin <span class="gradient-text">Dashboard</span></h1>
+        <p style="color:var(--clr-text-muted);">Complete management control for LuxeSalon & Spa</p>
+      </div>
+      <!-- Stat Cards -->
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:32px;">
+        <div class="card stat-card">
+          <div class="stat-number" id="admin-stat-customers">—</div>
+          <div class="stat-label">Customers</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-number" id="admin-stat-services">—</div>
+          <div class="stat-label">Services</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-number" id="admin-stat-stylists">—</div>
+          <div class="stat-label">Stylists</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-number" id="admin-stat-appointments">—</div>
+          <div class="stat-label">Appointments</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-number" id="admin-stat-revenue">—</div>
+          <div class="stat-label">Revenue</div>
+        </div>
+      </div>
+
+      <!-- Quick action cards -->
+      <div class="grid-3">
+        <div class="card" style="cursor:pointer;" onclick="document.querySelector('[data-panel=panel-services]').click()">
+          <div style="font-size:2rem;margin-bottom:12px;">✂️</div>
+          <h3 style="font-family:var(--font-display);margin-bottom:8px;">Manage Services</h3>
+          <p style="color:var(--clr-text-muted);font-size:0.85rem;">Add, edit, or remove salon services</p>
+        </div>
+        <div class="card" style="cursor:pointer;" onclick="document.querySelector('[data-panel=panel-stylists]').click()">
+          <div style="font-size:2rem;margin-bottom:12px;">💇</div>
+          <h3 style="font-family:var(--font-display);margin-bottom:8px;">Manage Stylists</h3>
+          <p style="color:var(--clr-text-muted);font-size:0.85rem;">Update stylist info and availability</p>
+        </div>
+        <div class="card" style="cursor:pointer;" onclick="document.querySelector('[data-panel=panel-appointments]').click()">
+          <div style="font-size:2rem;margin-bottom:12px;">📅</div>
+          <h3 style="font-family:var(--font-display);margin-bottom:8px;">Appointments</h3>
+          <p style="color:var(--clr-text-muted);font-size:0.85rem;">View and update appointment status</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Customers Panel ─────────────────────────────────── -->
+    <div class="dash-panel" id="panel-customers">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2 style="font-family:var(--font-display);font-size:1.6rem;">Customers</h2>
+          <p style="color:var(--clr-text-muted);">All registered customers</p>
+        </div>
+      </div>
+      <div id="admin-customers-table">
+        <div style="text-align:center;padding:40px;color:var(--clr-text-muted);"><div class="spinner" style="margin:0 auto 16px;"></div></div>
+      </div>
+    </div>
+
+    <!-- ── Services Panel ──────────────────────────────────── -->
+    <div class="dash-panel" id="panel-services">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2 style="font-family:var(--font-display);font-size:1.6rem;">Services</h2>
+          <p style="color:var(--clr-text-muted);">Manage salon services</p>
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="openModal('add-service-modal')" id="add-service-btn">+ Add Service</button>
+      </div>
+      <div id="admin-services-table">
+        <div style="text-align:center;padding:40px;color:var(--clr-text-muted);"><div class="spinner" style="margin:0 auto 16px;"></div></div>
+      </div>
+    </div>
+
+    <!-- ── Stylists Panel ──────────────────────────────────── -->
+    <div class="dash-panel" id="panel-stylists">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2 style="font-family:var(--font-display);font-size:1.6rem;">Stylists</h2>
+          <p style="color:var(--clr-text-muted);">Manage salon staff</p>
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="openModal('add-stylist-modal')" id="add-stylist-btn">+ Add Stylist</button>
+      </div>
+      <div id="admin-stylists-table">
+        <div style="text-align:center;padding:40px;color:var(--clr-text-muted);"><div class="spinner" style="margin:0 auto 16px;"></div></div>
+      </div>
+    </div>
+
+    <!-- ── Appointments Panel ──────────────────────────────── -->
+    <div class="dash-panel" id="panel-appointments">
+      <div style="margin-bottom:24px;">
+        <h2 style="font-family:var(--font-display);font-size:1.6rem;">Appointments</h2>
+        <p style="color:var(--clr-text-muted);">Manage all customer appointments</p>
+      </div>
+      <div id="admin-appointments-table">
+        <div style="text-align:center;padding:40px;color:var(--clr-text-muted);"><div class="spinner" style="margin:0 auto 16px;"></div></div>
+      </div>
+    </div>
+
+    <!-- ── Payments Panel ──────────────────────────────────── -->
+    <div class="dash-panel" id="panel-admin-payments">
+      <div style="margin-bottom:24px;">
+        <h2 style="font-family:var(--font-display);font-size:1.6rem;">Payments</h2>
+        <p style="color:var(--clr-text-muted);">All payment transactions</p>
+      </div>
+      <div id="admin-payments-table">
+        <div style="text-align:center;padding:40px;color:var(--clr-text-muted);"><div class="spinner" style="margin:0 auto 16px;"></div></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ── Add Service Modal ──────────────────────────────────────── -->
+<div class="modal-overlay" id="add-service-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title gradient-text">Add New Service</h3>
+      <button class="modal-close" aria-label="Close">✕</button>
+    </div>
+    <form id="add-service-form">
+      <div class="form-group">
+        <label class="form-label" for="add-svc-name">Service Name</label>
+        <input type="text" id="add-svc-name" class="form-control" placeholder="e.g. Hair Spa" required/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="add-svc-cat">Category</label>
+          <select id="add-svc-cat" class="form-control" required>
+            <option value="">Select category...</option>
+            <option>Hair Cut</option><option>Hair Styling</option><option>Hair Coloring</option>
+            <option>Facial</option><option>Spa</option><option>Massage</option>
+            <option>Manicure</option><option>Pedicure</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="add-svc-duration">Duration (min)</label>
+          <input type="number" id="add-svc-duration" class="form-control" placeholder="60" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="add-svc-price">Price (₹)</label>
+        <input type="number" id="add-svc-price" class="form-control" placeholder="1200" required/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="add-svc-desc">Description</label>
+        <textarea id="add-svc-desc" class="form-control" rows="3" placeholder="Describe the service..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-gold btn-full" id="add-service-submit-btn">Add Service</button>
+    </form>
+  </div>
+</div>
+
+<!-- ── Edit Service Modal ─────────────────────────────────────── -->
+<div class="modal-overlay" id="edit-service-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title gradient-text">Edit Service</h3>
+      <button class="modal-close" aria-label="Close">✕</button>
+    </div>
+    <form id="edit-service-form">
+      <input type="hidden" id="edit-service-id"/>
+      <div class="form-group">
+        <label class="form-label" for="edit-service-name">Service Name</label>
+        <input type="text" id="edit-service-name" class="form-control" required/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="edit-service-category">Category</label>
+          <select id="edit-service-category" class="form-control" required>
+            <option>Hair Cut</option><option>Hair Styling</option><option>Hair Coloring</option>
+            <option>Facial</option><option>Spa</option><option>Massage</option>
+            <option>Manicure</option><option>Pedicure</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-service-duration">Duration (min)</label>
+          <input type="number" id="edit-service-duration" class="form-control" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="edit-service-price">Price (₹)</label>
+        <input type="number" id="edit-service-price" class="form-control" required/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="edit-service-desc">Description</label>
+        <textarea id="edit-service-desc" class="form-control" rows="3" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-gold btn-full" id="edit-service-submit-btn">Save Changes</button>
+    </form>
+  </div>
+</div>
+
+<!-- ── Add Stylist Modal ──────────────────────────────────────── -->
+<div class="modal-overlay" id="add-stylist-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title gradient-text">Add New Stylist</h3>
+      <button class="modal-close" aria-label="Close">✕</button>
+    </div>
+    <form id="add-stylist-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="add-sty-name">Stylist Name</label>
+          <input type="text" id="add-sty-name" class="form-control" placeholder="e.g. Priya Sharma" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="add-sty-spec">Specialization</label>
+          <input type="text" id="add-sty-spec" class="form-control" placeholder="e.g. Hair Styling" required/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="add-sty-exp">Experience (yrs)</label>
+          <input type="number" id="add-sty-exp" class="form-control" placeholder="6" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="add-sty-phone">Phone</label>
+          <input type="tel" id="add-sty-phone" class="form-control" placeholder="9988776655" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="add-sty-avail">Availability</label>
+        <select id="add-sty-avail" class="form-control" required>
+          <option value="Available">Available</option>
+          <option value="Busy">Busy</option>
+          <option value="Leave">Leave</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-gold btn-full" id="add-stylist-submit-btn">Add Stylist</button>
+    </form>
+  </div>
+</div>
+
+<!-- ── Edit Stylist Modal ─────────────────────────────────────── -->
+<div class="modal-overlay" id="edit-stylist-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title gradient-text">Edit Stylist</h3>
+      <button class="modal-close" aria-label="Close">✕</button>
+    </div>
+    <form id="edit-stylist-form">
+      <input type="hidden" id="edit-stylist-id"/>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="edit-stylist-name">Name</label>
+          <input type="text" id="edit-stylist-name" class="form-control" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-stylist-spec">Specialization</label>
+          <input type="text" id="edit-stylist-spec" class="form-control" required/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="edit-stylist-exp">Experience (yrs)</label>
+          <input type="number" id="edit-stylist-exp" class="form-control" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-stylist-phone">Phone</label>
+          <input type="tel" id="edit-stylist-phone" class="form-control" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="edit-stylist-avail">Availability</label>
+        <select id="edit-stylist-avail" class="form-control">
+          <option value="Available">Available</option>
+          <option value="Busy">Busy</option>
+          <option value="Leave">Leave</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-gold btn-full" id="edit-stylist-submit-btn">Save Changes</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="script.js"></script>
+<script>document.addEventListener('DOMContentLoaded', initAdminDashboard);</script>
+</body>
+</html>

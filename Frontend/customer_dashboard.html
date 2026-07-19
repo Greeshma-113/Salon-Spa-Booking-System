@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Customer dashboard — manage your appointments, services, and payment history at LuxeSalon."/>
+  <title>Customer Dashboard — LuxeSalon & Spa</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav class="navbar" id="main-navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-brand"><span class="brand-icon">✦</span><span class="brand-name">LuxeSalon</span></a>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="stylists.html">Stylists</a>
+      <a href="booking.html">Book Now</a>
+    </div>
+    <div class="nav-actions" id="nav-actions"></div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="dashboard-layout">
+  <!-- ── Sidebar ─────────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div style="width:44px;height:44px;border-radius:50%;background:var(--grad-gold);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;color:#000;margin-bottom:12px;" id="user-avatar">?</div>
+      <div class="sidebar-title user-name-display">Loading...</div>
+      <div style="font-size:0.8rem;color:var(--clr-text-muted);margin-top:4px;" class="user-email-display"></div>
+    </div>
+    <nav>
+      <div class="sidebar-nav-item active" data-panel="panel-overview">
+        <span class="nav-icon">📊</span> Overview
+      </div>
+      <div class="sidebar-nav-item" data-panel="panel-appointments">
+        <span class="nav-icon">📅</span> My Appointments
+      </div>
+      <div class="sidebar-nav-item" data-panel="panel-payments">
+        <span class="nav-icon">💳</span> Payment History
+      </div>
+      <div class="sidebar-nav-item" data-panel="panel-profile">
+        <span class="nav-icon">👤</span> My Profile
+      </div>
+      <div class="sidebar-nav-item" style="margin-top:24px;color:var(--clr-danger);" onclick="logoutUser()">
+        <span class="nav-icon">🚪</span> Logout
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ── Dashboard Content ──────────────────────────────────── -->
+  <main class="dashboard-content">
+
+    <!-- ── Overview Panel ─────────────────────────────────── -->
+    <div class="dash-panel active" id="panel-overview">
+      <div style="margin-bottom:32px;">
+        <h1 style="font-family:var(--font-display);font-size:1.8rem;">
+          Welcome back, <span class="gradient-text user-name-display">—</span>
+        </h1>
+        <p style="color:var(--clr-text-muted);">Here's a summary of your activity at LuxeSalon.</p>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="grid-4" style="margin-bottom:32px;">
+        <div class="card stat-card">
+          <div class="stat-number" id="stat-upcoming">—</div>
+          <div class="stat-label">Upcoming</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-number" id="stat-completed">—</div>
+          <div class="stat-label">Completed</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-number" id="stat-spent">—</div>
+          <div class="stat-label">Total Spent</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-number" id="stat-total">—</div>
+          <div class="stat-label">All Bookings</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="card" style="margin-bottom:24px;">
+        <h3 style="font-family:var(--font-display);margin-bottom:20px;">Quick Actions</h3>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="booking.html" class="btn btn-gold" id="dash-book-btn">✦ Book Appointment</a>
+          <a href="services.html" class="btn btn-outline" id="dash-services-btn">Browse Services</a>
+          <a href="stylists.html" class="btn btn-ghost" id="dash-stylists-btn">View Stylists</a>
+        </div>
+      </div>
+
+      <!-- Upcoming Appointments (preview) -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+          <h3 style="font-family:var(--font-display);">Upcoming Appointments</h3>
+          <button class="btn btn-ghost btn-sm" onclick="document.querySelector('[data-panel=panel-appointments]').click()">View All →</button>
+        </div>
+        <div id="upcoming-appointments">
+          <div style="text-align:center;padding:40px;color:var(--clr-text-muted);">
+            <div class="spinner" style="margin:0 auto 16px;"></div>
+            <p>Loading appointments...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Appointments Panel ──────────────────────────────── -->
+    <div class="dash-panel" id="panel-appointments">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2 style="font-family:var(--font-display);font-size:1.6rem;">My Appointments</h2>
+          <p style="color:var(--clr-text-muted);">All your salon bookings</p>
+        </div>
+        <a href="booking.html" class="btn btn-gold btn-sm" id="new-booking-btn">+ New Booking</a>
+      </div>
+      <div id="appointments-table">
+        <div style="text-align:center;padding:60px;color:var(--clr-text-muted);">
+          <div class="spinner" style="margin:0 auto 16px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Payments Panel ──────────────────────────────────── -->
+    <div class="dash-panel" id="panel-payments">
+      <div style="margin-bottom:28px;">
+        <h2 style="font-family:var(--font-display);font-size:1.6rem;">Payment History</h2>
+        <p style="color:var(--clr-text-muted);">Your transaction records</p>
+      </div>
+      <div id="payment-history">
+        <div style="text-align:center;padding:60px;color:var(--clr-text-muted);">
+          <div class="spinner" style="margin:0 auto 16px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Profile Panel ───────────────────────────────────── -->
+    <div class="dash-panel" id="panel-profile">
+      <div style="margin-bottom:28px;">
+        <h2 style="font-family:var(--font-display);font-size:1.6rem;">My Profile</h2>
+        <p style="color:var(--clr-text-muted);">Your account information</p>
+      </div>
+      <div class="card" style="max-width:560px;">
+        <div style="display:flex;align-items:center;gap:20px;margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid var(--clr-border);">
+          <div style="width:64px;height:64px;border-radius:50%;background:var(--grad-gold);display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;color:#000;font-family:var(--font-display);" id="profile-avatar">?</div>
+          <div>
+            <div style="font-family:var(--font-display);font-size:1.3rem;" class="user-name-display">—</div>
+            <div style="color:var(--clr-text-muted);font-size:0.9rem;" class="user-email-display">—</div>
+            <span class="badge badge-gold" style="margin-top:6px;">Premium Member</span>
+          </div>
+        </div>
+        <div id="profile-details">
+          <!-- Loaded by JS -->
+        </div>
+        <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--clr-border);">
+          <p style="font-size:0.85rem;color:var(--clr-text-muted);">To update your profile details, please contact our team.</p>
+        </div>
+      </div>
+
+      <!-- Reviews Section -->
+      <div class="card" style="max-width:560px;margin-top:24px;">
+        <h3 style="font-family:var(--font-display);margin-bottom:20px;">Leave a Review</h3>
+        <div class="form-group">
+          <label class="form-label">Rating</label>
+          <div class="stars" style="gap:8px;margin-bottom:4px;" id="rating-stars">
+            <span class="star" style="font-size:1.8rem;cursor:pointer;" data-val="1">★</span>
+            <span class="star" style="font-size:1.8rem;cursor:pointer;" data-val="2">★</span>
+            <span class="star" style="font-size:1.8rem;cursor:pointer;" data-val="3">★</span>
+            <span class="star" style="font-size:1.8rem;cursor:pointer;" data-val="4">★</span>
+            <span class="star" style="font-size:1.8rem;cursor:pointer;" data-val="5">★</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="review-text">Your Review</label>
+          <textarea id="review-text" class="form-control" rows="3" placeholder="Share your experience..."></textarea>
+        </div>
+        <button class="btn btn-gold" id="submit-review-btn" onclick="submitReview()">Submit Review</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="toast-container"></div>
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  await initCustomerDashboard();
+
+  // Populate appointments panel from the same data
+  const user = auth.getUser();
+  if (!user) return;
+
+  const apptRes = await api.get('/appointments/');
+  const allAppts = (apptRes.data?.data || []).filter(a => a.customer_name === user.full_name);
+
+  buildTable('appointments-table', [
+    { key: 'appointment_id', label: 'ID' },
+    { key: 'service_name',   label: 'Service' },
+    { key: 'stylist_name',   label: 'Stylist' },
+    { key: 'appointment_date', label: 'Date', type: 'date' },
+    { key: 'appointment_time', label: 'Time', type: 'time' },
+    { key: 'total_amount', label: 'Amount', type: 'currency' },
+    { key: 'appointment_status', label: 'Status', type: 'badge' },
+  ], allAppts, null);
+
+  // Profile details
+  const pd = document.getElementById('profile-details');
+  if (pd) {
+    pd.innerHTML = `
+      <div class="summary-box">
+        <div class="summary-row"><span class="summary-label">Full Name</span><span class="summary-value">${user.full_name}</span></div>
+        <div class="summary-row"><span class="summary-label">Email</span><span class="summary-value">${user.email}</span></div>
+        <div class="summary-row"><span class="summary-label">Phone</span><span class="summary-value">${user.phone || '—'}</span></div>
+        <div class="summary-row"><span class="summary-label">Gender</span><span class="summary-value">${user.gender || '—'}</span></div>
+        <div class="summary-row"><span class="summary-label">Member ID</span><span class="summary-value">#${user.customer_id}</span></div>
+      </div>
+    `;
+  }
+
+  // Avatar initials
+  const initials = getInitials(user.full_name);
+  document.querySelectorAll('#user-avatar, #profile-avatar').forEach(el => el.textContent = initials);
+
+  // Star rating
+  let selectedRating = 0;
+  document.querySelectorAll('#rating-stars .star').forEach(star => {
+    star.addEventListener('click', () => {
+      selectedRating = +star.dataset.val;
+      document.querySelectorAll('#rating-stars .star').forEach((s, i) => {
+        s.style.color = i < selectedRating ? 'var(--clr-gold)' : 'var(--clr-border-2)';
+      });
+    });
+    star.addEventListener('mouseenter', () => {
+      document.querySelectorAll('#rating-stars .star').forEach((s, i) => {
+        s.style.color = i < +star.dataset.val ? 'var(--clr-gold)' : 'var(--clr-border-2)';
+      });
+    });
+    star.addEventListener('mouseleave', () => {
+      document.querySelectorAll('#rating-stars .star').forEach((s, i) => {
+        s.style.color = i < selectedRating ? 'var(--clr-gold)' : 'var(--clr-border-2)';
+      });
+    });
+  });
+});
+
+function submitReview() {
+  const text = document.getElementById('review-text').value;
+  if (!text.trim()) { toast('Please write a review first.', 'error'); return; }
+  toast('Thank you for your review! It has been submitted.', 'success');
+  document.getElementById('review-text').value = '';
+}
+</script>
+</body>
+</html>

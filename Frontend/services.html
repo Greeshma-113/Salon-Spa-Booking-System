@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Browse all LuxeSalon & Spa services — haircuts, spa treatments, facials, massage, manicure and more."/>
+  <title>Services — LuxeSalon & Spa</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav class="navbar" id="main-navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-brand"><span class="brand-icon">✦</span><span class="brand-name">LuxeSalon</span></a>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html" class="active">Services</a>
+      <a href="stylists.html">Stylists</a>
+      <a href="booking.html">Book Now</a>
+    </div>
+    <div class="nav-actions" id="nav-actions">
+      <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+      <a href="register.html" class="btn btn-gold btn-sm">Register</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ── Page Hero ──────────────────────────────────────────────── -->
+<div class="page-hero">
+  <div class="container">
+    <div class="section-label animate-fade-up">Our Treatments</div>
+    <h1 class="page-hero-title animate-fade-up animate-delay-1">Premium <span class="gradient-text">Services</span></h1>
+    <p class="page-hero-desc animate-fade-up animate-delay-2">Explore our full range of luxury salon and spa treatments, crafted to elevate your look and wellbeing.</p>
+  </div>
+</div>
+
+<!-- ── Filter & Search Bar ────────────────────────────────────── -->
+<section class="section-sm">
+  <div class="container">
+    <div class="filter-bar">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="service-search" class="search-input" placeholder="Search services..."/>
+      </div>
+      <div class="filter-chips">
+        <div class="chip active" data-category="all">All</div>
+        <div class="chip" data-category="Hair Cut">Hair Cut</div>
+        <div class="chip" data-category="Hair Styling">Hair Styling</div>
+        <div class="chip" data-category="Hair Coloring">Hair Coloring</div>
+        <div class="chip" data-category="Facial">Facial</div>
+        <div class="chip" data-category="Spa">Spa</div>
+        <div class="chip" data-category="Massage">Massage</div>
+        <div class="chip" data-category="Manicure">Manicure</div>
+        <div class="chip" data-category="Pedicure">Pedicure</div>
+      </div>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="grid-4" id="services-grid">
+      <div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--clr-text-muted);">
+        <div class="spinner" style="margin:0 auto 16px;"></div>
+        <p>Loading services...</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────────────────────────── -->
+<section class="section-sm" style="background:var(--clr-bg-2);padding:40px 0;">
+  <div class="container text-center">
+    <h3 style="font-family:var(--font-display);font-size:1.8rem;margin-bottom:12px;">Found What You Like?</h3>
+    <p style="color:var(--clr-text-muted);margin-bottom:24px;">Book your appointment now and get the treatment you deserve.</p>
+    <a href="booking.html" class="btn btn-gold btn-lg" id="services-cta-btn">Book an Appointment</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <p>&copy; 2026 LuxeSalon & Spa. All rights reserved.</p>
+      <p style="color:var(--clr-gold);">✦ Where Beauty Meets Luxury</p>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+<script src="script.js"></script>
+<script>document.addEventListener('DOMContentLoaded', initServicesPage);</script>
+</body>
+</html>

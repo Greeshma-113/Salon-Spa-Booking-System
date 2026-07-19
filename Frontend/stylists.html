@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Meet our expert stylists at LuxeSalon & Spa. Book with your preferred specialist today."/>
+  <title>Stylists — LuxeSalon & Spa</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav class="navbar" id="main-navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-brand"><span class="brand-icon">✦</span><span class="brand-name">LuxeSalon</span></a>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="stylists.html" class="active">Stylists</a>
+      <a href="booking.html">Book Now</a>
+    </div>
+    <div class="nav-actions" id="nav-actions">
+      <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+      <a href="register.html" class="btn btn-gold btn-sm">Register</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ── Page Hero ──────────────────────────────────────────────── -->
+<div class="page-hero">
+  <div class="container">
+    <div class="section-label animate-fade-up">Expert Team</div>
+    <h1 class="page-hero-title animate-fade-up animate-delay-1">Our <span class="gradient-text">Stylists</span></h1>
+    <p class="page-hero-desc animate-fade-up animate-delay-2">Meet our talented team of certified beauty professionals, each an expert in their specialty.</p>
+  </div>
+</div>
+
+<!-- ── Availability Filter ────────────────────────────────────── -->
+<section class="section-sm">
+  <div class="container">
+    <div class="filter-bar" style="justify-content:center;">
+      <div class="filter-chips">
+        <div class="chip active" data-avail="all">All Stylists</div>
+        <div class="chip" data-avail="Available">Available Now</div>
+        <div class="chip" data-avail="Busy">Currently Busy</div>
+        <div class="chip" data-avail="Leave">On Leave</div>
+      </div>
+    </div>
+
+    <!-- Stylists Grid -->
+    <div class="grid-4" id="stylists-grid">
+      <div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--clr-text-muted);">
+        <div class="spinner" style="margin:0 auto 16px;"></div>
+        <p>Loading stylists...</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Stylist Availability Calendar ─────────────────────────── -->
+<section class="section-sm" style="background:var(--clr-bg-2);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Plan Ahead</div>
+      <h2 class="section-title">Availability <span class="gradient-text">Calendar</span></h2>
+    </div>
+    <div class="card" style="max-width:700px;margin:0 auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+        <button class="btn btn-ghost btn-sm" id="cal-prev">&larr; Prev</button>
+        <h3 id="cal-month-label" style="font-family:var(--font-display);"></h3>
+        <button class="btn btn-ghost btn-sm" id="cal-next">Next &rarr;</button>
+      </div>
+      <div id="calendar-grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;"></div>
+      <div style="display:flex;gap:20px;justify-content:center;margin-top:20px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--clr-text-muted);">
+          <div style="width:12px;height:12px;border-radius:50%;background:var(--clr-success);"></div> Available
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--clr-text-muted);">
+          <div style="width:12px;height:12px;border-radius:50%;background:var(--clr-warning);"></div> Busy
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--clr-text-muted);">
+          <div style="width:12px;height:12px;border-radius:50%;background:var(--clr-gold);"></div> Today
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <p>&copy; 2026 LuxeSalon & Spa. All rights reserved.</p>
+      <p style="color:var(--clr-gold);">✦ Where Beauty Meets Luxury</p>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  initStylistsPage();
+  initCalendar();
+});
+
+function initCalendar() {
+  let current = new Date();
+  const daysOfWeek = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  function render() {
+    const year = current.getFullYear();
+    const month = current.getMonth();
+    const today = new Date();
+    document.getElementById('cal-month-label').textContent = `${months[month]} ${year}`;
+
+    const grid = document.getElementById('calendar-grid');
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    let html = daysOfWeek.map(d => `<div style="font-size:0.75rem;font-weight:700;color:var(--clr-gold);padding:8px 0;">${d}</div>`).join('');
+    for (let i = 0; i < firstDay; i++) html += `<div></div>`;
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const isToday = d === today.getDate() && month === today.getMonth() && year === today.getFullYear();
+      const isPast  = new Date(year, month, d) < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const isWeekend = new Date(year, month, d).getDay() === 0;
+      let style = 'padding:8px;border-radius:8px;font-size:0.85rem;cursor:pointer;transition:background 0.2s;';
+      if (isToday) style += 'background:rgba(212,175,55,0.2);color:var(--clr-gold);font-weight:700;border:1px solid var(--clr-gold);';
+      else if (isPast) style += 'color:var(--clr-border-2);cursor:default;';
+      else if (isWeekend) style += 'color:rgba(231,76,60,0.7);';
+      else style += 'color:var(--clr-text);';
+      html += `<div style="${style}" onclick="calSelectDay(this, ${year}, ${month+1}, ${d})">${d}</div>`;
+    }
+    grid.innerHTML = html;
+  }
+
+  window.calSelectDay = (el, y, m, d) => {
+    document.querySelectorAll('#calendar-grid div').forEach(e => e.style.background = '');
+    el.style.background = 'rgba(46,204,113,0.2)';
+    const dateStr = `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    toast(`Selected: ${d}/${m}/${y} — click Book Now to schedule`, 'info');
+  };
+
+  document.getElementById('cal-prev')?.addEventListener('click', () => { current.setMonth(current.getMonth()-1); render(); });
+  document.getElementById('cal-next')?.addEventListener('click', () => { current.setMonth(current.getMonth()+1); render(); });
+  render();
+}
+</script>
+</body>
+</html>

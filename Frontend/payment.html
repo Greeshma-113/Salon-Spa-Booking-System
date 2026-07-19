@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Complete your salon appointment payment securely at LuxeSalon & Spa."/>
+  <title>Payment — LuxeSalon & Spa</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .payment-methods { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin-bottom: 24px; }
+    .payment-method-card {
+      padding: 20px; border-radius: var(--radius-md);
+      border: 2px solid var(--clr-border);
+      background: rgba(255,255,255,0.03);
+      cursor: pointer; transition: var(--transition);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .payment-method-card:hover { border-color: var(--clr-gold); background: rgba(212,175,55,0.05); }
+    .payment-method-card.selected { border-color: var(--clr-gold); background: rgba(212,175,55,0.1); }
+    .payment-method-card .pm-icon { font-size: 1.8rem; }
+    .payment-method-card .pm-name { font-weight: 600; font-size: 0.95rem; }
+    .payment-method-card .pm-desc { font-size: 0.8rem; color: var(--clr-text-muted); }
+    .hidden { display: none !important; }
+    .success-animation { animation: fadeInUp 0.6s ease; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="main-navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-brand"><span class="brand-icon">✦</span><span class="brand-name">LuxeSalon</span></a>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="stylists.html">Stylists</a>
+      <a href="booking.html">Book Now</a>
+    </div>
+    <div class="nav-actions" id="nav-actions"></div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="section-label animate-fade-up">Secure Payment</div>
+    <h1 class="page-hero-title animate-fade-up animate-delay-1">Complete <span class="gradient-text">Payment</span></h1>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container" style="max-width:800px;">
+    <!-- ── Payment Form ──────────────────────────────────────── -->
+    <div id="payment-form-section" style="display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start;">
+      <!-- Left: payment methods -->
+      <div class="card animate-fade-up">
+        <h3 style="font-family:var(--font-display);margin-bottom:24px;">Select Payment Method</h3>
+
+        <div class="payment-methods">
+          <div class="payment-method-card" data-method="UPI" id="pm-upi">
+            <span class="pm-icon">📱</span>
+            <div><div class="pm-name">UPI</div><div class="pm-desc">GPay, PhonePe, Paytm</div></div>
+          </div>
+          <div class="payment-method-card" data-method="Credit Card" id="pm-credit">
+            <span class="pm-icon">💳</span>
+            <div><div class="pm-name">Credit Card</div><div class="pm-desc">Visa, MasterCard, Amex</div></div>
+          </div>
+          <div class="payment-method-card" data-method="Debit Card" id="pm-debit">
+            <span class="pm-icon">🏦</span>
+            <div><div class="pm-name">Debit Card</div><div class="pm-desc">All major banks</div></div>
+          </div>
+          <div class="payment-method-card" data-method="Cash" id="pm-cash">
+            <span class="pm-icon">💵</span>
+            <div><div class="pm-name">Cash</div><div class="pm-desc">Pay at salon</div></div>
+          </div>
+        </div>
+
+        <input type="hidden" id="selected-payment-method" value=""/>
+        <input type="hidden" id="hidden-appointment-id" value=""/>
+        <input type="hidden" id="hidden-customer-name" value=""/>
+        <input type="hidden" id="hidden-amount" value=""/>
+
+        <!-- Card details (shown for Card methods) -->
+        <div id="card-details-section" class="hidden">
+          <div class="form-group">
+            <label class="form-label" for="card-number">Card Number</label>
+            <input type="text" id="card-number" class="form-control" placeholder="4242 4242 4242 4242" maxlength="19"/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="card-expiry">Expiry Date</label>
+              <input type="text" id="card-expiry" class="form-control" placeholder="MM/YY" maxlength="5"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="card-cvv">CVV</label>
+              <input type="password" id="card-cvv" class="form-control" placeholder="***" maxlength="3"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- UPI ID section -->
+        <div id="upi-details-section" class="hidden">
+          <div class="form-group">
+            <label class="form-label" for="upi-id">UPI ID</label>
+            <input type="text" id="upi-id" class="form-control" placeholder="yourname@upi"/>
+          </div>
+        </div>
+
+        <button class="btn btn-gold btn-full btn-lg" id="pay-submit-btn" style="margin-top:8px;">
+          ✦ Pay Now
+        </button>
+
+        <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-top:16px;font-size:0.8rem;color:var(--clr-text-muted);">
+          🔒 Secured by 256-bit SSL encryption
+        </div>
+      </div>
+
+      <!-- Right: Order Summary -->
+      <div class="card card-glass animate-fade-up animate-delay-1" style="position:sticky;top:100px;">
+        <h4 style="font-family:var(--font-display);margin-bottom:20px;">Order Summary</h4>
+        <div class="summary-box">
+          <div class="summary-row">
+            <span class="summary-label">Customer</span>
+            <span class="summary-value" id="pay-customer-display">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Appointment #</span>
+            <span class="summary-value" id="pay-appointment-id">—</span>
+          </div>
+          <div class="summary-row summary-total">
+            <span class="summary-label">Total Amount</span>
+            <span class="summary-value" id="pay-amount">—</span>
+          </div>
+        </div>
+        <div style="margin-top:16px;padding:12px;background:rgba(46,204,113,0.05);border:1px solid rgba(46,204,113,0.15);border-radius:var(--radius-md);font-size:0.8rem;color:var(--clr-success);">
+          ✓ Your appointment has been booked. Complete payment to confirm.
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Payment Success ──────────────────────────────────── -->
+    <div id="payment-success-section" class="hidden success-animation">
+      <div class="card text-center" style="max-width:560px;margin:0 auto;padding:60px 40px;">
+        <div style="font-size:5rem;margin-bottom:24px;animation:float 2s ease-in-out infinite;">✦</div>
+        <h2 style="font-family:var(--font-display);font-size:2rem;margin-bottom:12px;">Payment Successful!</h2>
+        <p style="color:var(--clr-text-muted);margin-bottom:32px;">Your appointment has been confirmed. We look forward to seeing you!</p>
+        <div class="summary-box" style="margin-bottom:32px;text-align:left;">
+          <div class="summary-row"><span class="summary-label">Status</span><span class="badge badge-paid">Paid</span></div>
+          <div class="summary-row"><span class="summary-label">Amount</span><span class="summary-value" id="success-amount"></span></div>
+          <div class="summary-row"><span class="summary-label">Date</span><span class="summary-value" id="success-date"></span></div>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <a href="customer_dashboard.html" class="btn btn-gold btn-lg" id="go-dashboard-btn">View My Appointments</a>
+          <a href="index.html" class="btn btn-outline" id="go-home-btn">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <p>&copy; 2026 LuxeSalon & Spa. All rights reserved.</p>
+      <p style="color:var(--clr-gold);">✦ Where Beauty Meets Luxury</p>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  initPaymentPage();
+
+  // Show card/UPI details based on selection
+  document.querySelectorAll('.payment-method-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const method = card.dataset.method;
+      const cardSec = document.getElementById('card-details-section');
+      const upiSec  = document.getElementById('upi-details-section');
+      cardSec.classList.toggle('hidden', !['Credit Card','Debit Card'].includes(method));
+      upiSec.classList.toggle('hidden', method !== 'UPI');
+    });
+  });
+
+  // Fill success section
+  const params = new URLSearchParams(window.location.search);
+  document.getElementById('pay-customer-display').textContent = params.get('customer') || '—';
+  document.getElementById('success-amount').textContent = formatCurrency(params.get('amount'));
+  document.getElementById('success-date').textContent = formatDate(new Date().toISOString().split('T')[0]);
+
+  // Override pay button to also populate success section
+  const origPaySubmit = document.getElementById('pay-submit-btn');
+  if (origPaySubmit) {
+    origPaySubmit.addEventListener('click', () => {
+      document.getElementById('success-amount').textContent = formatCurrency(params.get('amount'));
+      document.getElementById('success-date').textContent = formatDate(new Date().toISOString().split('T')[0]);
+    }, true);
+  }
+});
+</script>
+</body>
+</html>

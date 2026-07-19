@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Register or login to LuxeSalon & Spa to book appointments and manage your profile."/>
+  <title>Register & Login — LuxeSalon & Spa</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────── -->
+<nav class="navbar" id="main-navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-brand">
+      <span class="brand-icon">✦</span>
+      <span class="brand-name">LuxeSalon</span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="stylists.html">Stylists</a>
+      <a href="booking.html">Book Now</a>
+    </div>
+    <div class="nav-actions" id="nav-actions">
+      <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+      <a href="register.html" class="btn btn-gold btn-sm">Register</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── Auth Card ───────────────────────────────────────────────── -->
+<div class="auth-container">
+  <!-- Background orbs -->
+  <div class="hero-bg-orb orb-1" style="opacity:0.08;"></div>
+  <div class="hero-bg-orb orb-2" style="opacity:0.08;"></div>
+
+  <div class="auth-card animate-fade-up">
+    <div class="auth-logo">
+      <div class="logo-icon">✦</div>
+      <h2 class="gradient-text">LuxeSalon</h2>
+      <p>Your premium beauty destination</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="auth-tabs">
+      <div class="auth-tab active" data-target="login-form" id="tab-login">Sign In</div>
+      <div class="auth-tab" data-target="register-form" id="tab-register">Register</div>
+    </div>
+
+    <!-- ── Login Form ──────────────────────────────── -->
+    <form class="auth-form active" id="login-form">
+      <div class="form-group">
+        <label class="form-label" for="login-email">Email Address</label>
+        <input type="email" id="login-email" class="form-control" placeholder="rahul@gmail.com" required/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="login-password">Password</label>
+        <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required/>
+      </div>
+      <button type="submit" class="btn btn-gold btn-full" id="login-submit-btn" style="margin-top:8px;">
+        Sign In to LuxeSalon
+      </button>
+      <div class="auth-divider"><span>or</span></div>
+      <p style="text-align:center;color:var(--clr-text-muted);font-size:0.9rem;">
+        Don't have an account?
+        <span style="color:var(--clr-gold);cursor:pointer;" id="switch-to-register">Register here →</span>
+      </p>
+
+      <!-- Admin shortcut -->
+      <div style="margin-top:20px;padding:14px;background:rgba(212,175,55,0.05);border:1px solid var(--clr-border);border-radius:var(--radius-md);text-align:center;">
+        <p style="font-size:0.8rem;color:var(--clr-text-muted);margin-bottom:8px;">Admin Access</p>
+        <a href="admin_dashboard.html" class="btn btn-ghost btn-sm" id="admin-access-btn">Go to Admin Dashboard</a>
+      </div>
+    </form>
+
+    <!-- ── Register Form ───────────────────────────── -->
+    <form class="auth-form" id="register-form">
+      <div class="form-group">
+        <label class="form-label" for="reg-name">Full Name</label>
+        <input type="text" id="reg-name" class="form-control" placeholder="Rahul Sharma" required/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email</label>
+          <input type="email" id="reg-email" class="form-control" placeholder="rahul@gmail.com" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-phone">Phone</label>
+          <input type="tel" id="reg-phone" class="form-control" placeholder="9876543210" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="reg-gender">Gender</label>
+        <select id="reg-gender" class="form-control" required>
+          <option value="">Select gender...</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password</label>
+          <input type="password" id="reg-password" class="form-control" placeholder="Create password" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-confirm-password">Confirm Password</label>
+          <input type="password" id="reg-confirm-password" class="form-control" placeholder="Confirm password" required/>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-gold btn-full" id="register-submit-btn" style="margin-top:8px;">
+        Create Account
+      </button>
+      <div class="auth-divider"><span>or</span></div>
+      <p style="text-align:center;color:var(--clr-text-muted);font-size:0.9rem;">
+        Already have an account?
+        <span style="color:var(--clr-gold);cursor:pointer;" id="switch-to-login">Sign in →</span>
+      </p>
+    </form>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="script.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    initAuthPage();
+    // Quick-switch links
+    document.getElementById('switch-to-register')?.addEventListener('click', () => document.getElementById('tab-register')?.click());
+    document.getElementById('switch-to-login')?.addEventListener('click', () => document.getElementById('tab-login')?.click());
+  });
+</script>
+</body>
+</html>
